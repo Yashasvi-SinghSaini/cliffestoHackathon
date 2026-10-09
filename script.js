@@ -187,3 +187,64 @@ async function handleAddProduct(event) {
         if (submitBtn) submitBtn.disabled = false;
     }
 }
+
+
+// Add this logic at the end of your JavaScript file (e.g., app.js or script tag)
+
+// Function to fetch and display products in real-time
+function loadProducts() {
+    const productGrid = document.getElementById("productGrid");
+    if (!productGrid) return;
+
+    db.collection("products")
+      .orderBy("createdAt", "desc")
+      .onSnapshot((snapshot) => {
+          productGrid.innerHTML = ""; // Clear existing elements
+
+          if (snapshot.empty) {
+              productGrid.innerHTML = "<p>No products available right now.</p>";
+              return;
+          }
+
+          snapshot.forEach((doc) => {
+              const product = doc.data();
+              const productId = doc.id;
+
+              // Fallback image if images array is empty or undefined
+              const mainImg = (product.images && product.images.length > 0) ? product.images[0] : 'tshirt.jpeg';
+              
+              // Calculate discounted price display
+              const finalPrice = product.discount 
+                  ? Math.round(product.price - (product.price * (product.discount / 100))) 
+                  : product.price;
+
+              const cardHTML = `
+                  <div class="item" data-id="${productId}">
+                      <img class="product-img" src="${mainImg}" alt="${product.name}">
+                      <div class="product-info">
+                          <h5 class="product-title">${product.name}</h5>
+                          <div class="price-details">
+                              <span class="price">₹${finalPrice}</span>
+                              ${product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ''}
+                          </div>
+                      </div>
+                      <div class="product-bottom">
+                          <small style="color: #666;">Free Delivery</small>
+                          <img class="addtocart" src="addtocart.png" alt="Add to cart" onclick="addToCart('${productId}')">
+                      </div>
+                  </div>
+              `;
+
+              productGrid.innerHTML += cardHTML;
+          });
+      }, (error) => {
+          console.error("Error loading products:", error);
+      });
+}
+
+function addToCart(productId) {
+    alert("Product " + productId + " added to cart!");
+}
+
+// Trigger initial load when DOM content is ready
+document.addEventListener("DOMContentLoaded", loadProducts);
