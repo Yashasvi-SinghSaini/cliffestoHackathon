@@ -6,26 +6,36 @@
     <title>Meesho - Product Details</title>
     <link rel="stylesheet" href="styles/product_page.css" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/x-icon" href="assets/logo.ico" />
   </head>
 
   <body>
     <header>
-      <div class="header-left">
-        <img id="meesho" src="assets/logo.webp" alt="Meesho Logo" />
-        <h1>MEESHO</h1>
-      </div>
+        <div class="header-left">
+            <img id="meesho" src="assets/logo.webp" alt="Meesho Logo">
+            <h1><a href="index.html" style="text-decoration: none; color: white;">Meesho</a></h1>
+        </div>
 
-      <form id="search">
-        <input type="text" id="searchInput" placeholder="Search for products, brands and more" />
-        <button type="submit">Search</button>
-      </form>
+        <form id="search">
+    <input type="text" id="searchInput" placeholder="Search for products, brands and more">
+    <button type="submit">Search</button>
+</form>
 
-      <div class="header-right">
-        <img id="location" src="download (1).png" alt="Location" />
-        <h2 id="add">NIT Uttarakhand</h2>
-        <img class="icon-btn" src="profile.jpeg" alt="Profile" />
-        <img class="icon-btn" src="cart.png" alt="Cart" onclick="window.location.href='cart.html'" />
-      </div>
+
+        <div class="header-right">
+            <div class="dropdown-content">
+                    <select id="categoryFilter">
+                        <option value="By price">By Price</option>
+                        <option value="By Discount">By discount</option>"
+                        </select>
+                </div>
+            <h2 id="add">NIT Uttarakhand</h2>
+            <img class="icon-btn" src="profile.jpeg" alt="Profile">
+            <a href="cart.html">
+    <img class="icon-btn" src="cart.png" alt="Cart">
+</a>
+
+        </div>
     </header>
 
     <main id="main-body">
