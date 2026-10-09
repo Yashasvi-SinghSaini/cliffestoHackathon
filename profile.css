@@ -36,6 +36,13 @@ body {
     display: flex;
 }
 
+.big a {
+    text-decoration: none;
+    color: inherited;
+
+
+}
+
 .big>div {
     text-decoration-color: none;
     background-color: white;

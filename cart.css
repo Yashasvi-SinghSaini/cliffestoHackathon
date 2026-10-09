@@ -38,12 +38,34 @@
     transform: scale(1.1);
 }
 
-.empty cart{  
-    text-align:center;
-    padding:15 px; 
-    color:#555;
-} 
-.empty cart img{ 
-    align-img:center;
-    
+.empty-cart {
+    text-align: center;
+    padding: 15 px;
+    color: #555;
+}
+
+.empty-cart img {
+    margin-left: auto;
+    margin-right: auto;
+    width: 200px;
+    margin-bottom: 20 px;
+}
+
+.empty-cart h {
+    font-size: large;
+}
+
+.empty-cart button {
+    margin-top: 20px;
+    margin-bottom: 100px;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+.empty-cart button a {
+    color: inherited;
+    text-decoration: none;
+    flood-color: black;
 }
