@@ -5,17 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shopping Cart - Meesho</title>
     <link rel="stylesheet" href="styles/cart.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="header-left">
-            <a href="meesho.html">
-                <img id="meesho" src="assets/logo.webp" alt="Meesho Logo">
-            </a>
-            <h1>MEESHO</h1>
+            <img id="meesho" src="assets/logo.webp" alt="Meesho Logo">
+            <h1><a href="index.html" style="text-decoration: none; color: white;">Meesho</a></h1>
         </div>
+
+        <form id="search">
+    <input type="text" id="searchInput" placeholder="Search for products, brands and more">
+    <button type="submit">Search</button>
+</form>
+
+
         <div class="header-right">
-            <a href="index.html" class="back-btn">Continue Shopping</a>
+            <div class="dropdown-content">
+                    <select id="categoryFilter">
+                        <option value="By price">By Price</option>
+                        <option value="By Discount">By discount</option>"
+                        </select>
+                </div>
+            <h2 id="add">NIT Uttarakhand</h2>
+            <img class="icon-btn" src="profile.jpeg" alt="Profile">
+            <a href="cart.html">
+    <img class="icon-btn" src="cart.png" alt="Cart">
+</a>
+
         </div>
     </header>
 
