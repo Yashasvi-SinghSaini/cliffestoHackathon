@@ -20,8 +20,8 @@ async function handleAddProduct(event) {
     const name = nameInput.value.trim();
     const price = parseFloat(priceInput.value);
     const discount = parseFloat(discountInput.value);
-    
-    // Read text URL values directly
+
+    // Extract text URLs from inputs
     const imageUrls = imgInputs.map(input => input.value.trim());
 
     if (!name || isNaN(price) || isNaN(discount)) {
