@@ -191,15 +191,13 @@ async function handleAddProduct(event) {
 
 // Add this logic at the end of your JavaScript file (e.g., app.js or script tag)
 
-// Function to fetch and display products in real-time
 function loadProducts() {
     const productGrid = document.getElementById("productGrid");
     if (!productGrid) return;
 
     db.collection("products")
-      .orderBy("createdAt", "desc")
       .onSnapshot((snapshot) => {
-          productGrid.innerHTML = ""; // Clear existing elements
+          productGrid.innerHTML = "";
 
           if (snapshot.empty) {
               productGrid.innerHTML = "<p>No products available right now.</p>";
@@ -210,10 +208,8 @@ function loadProducts() {
               const product = doc.data();
               const productId = doc.id;
 
-              // Fallback image if images array is empty or undefined
               const mainImg = (product.images && product.images.length > 0) ? product.images[0] : 'tshirt.jpeg';
               
-              // Calculate discounted price display
               const finalPrice = product.discount 
                   ? Math.round(product.price - (product.price * (product.discount / 100))) 
                   : product.price;
@@ -239,12 +235,9 @@ function loadProducts() {
           });
       }, (error) => {
           console.error("Error loading products:", error);
+          productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products: ${error.message}</p>`;
       });
 }
 
-function addToCart(productId) {
-    alert("Product " + productId + " added to cart!");
-}
-
-// Trigger initial load when DOM content is ready
-document.addEventListener("DOMContentLoaded", loadProducts);
+// Call directly to ensure trigger
+loadProducts();
