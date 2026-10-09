@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Meesho</title>
+    <title>Meesho - Product Details</title>
     <link rel="stylesheet" href="styles/product_page.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
@@ -16,7 +16,7 @@
       </div>
 
       <form id="search">
-        <input type="text" placeholder="Search for products, brands and more" />
+        <input type="text" id="searchInput" placeholder="Search for products, brands and more" />
         <button type="submit">Search</button>
       </form>
 
@@ -24,7 +24,7 @@
         <img id="location" src="download (1).png" alt="Location" />
         <h2 id="add">NIT Uttarakhand</h2>
         <img class="icon-btn" src="profile.jpeg" alt="Profile" />
-        <img class="icon-btn" src="cart.png" alt="Cart" />
+        <img class="icon-btn" src="cart.png" alt="Cart" onclick="window.location.href='cart.html'" />
       </div>
     </header>
 
@@ -34,53 +34,31 @@
         <!-- image gallery -->
         <div id="imgGallery">
           <div id="thumbnails">
-            <img
-              src="Images/CFMS.jpeg"
-              alt="CFMS.jpeg"
-              onclick="changeImg(this)"
-            />
-            <img src="Images/1.jpeg" alt="1.jpeg" onclick="changeImg(this)" />
-            <img src="Images/2.jpeg" alt="2.jpeg" onclick="changeImg(this)" />
-            <img src="Images/3.jpeg" alt="3.jpeg" onclick="changeImg(this)" />
+            <!-- Dynamic thumbnails will load here -->
           </div>
 
           <div id="mainImg_div">
-            <img src="Images/CFMS.jpeg" alt="CFMS.jpeg" id="mainImg" />
+            <img src="" alt="Product Image" id="mainImg" />
           </div>
         </div>
 
         <!-- product details -->
         <div id="pd_description">
-          <h2 id="pd_title">
-            Men's Premium Checked Casual Shirt | Full Sleeve | Stylish Checks
-          </h2>
+          <h2 id="pd_title">Loading product details...</h2>
 
           <div id="pd_price">
-            <h1 style="color: black; display: inline">&#8377; 399</h1>
-            <del
-              style="
-                text-decoration: line-through;
-                color: rgb(165, 97, 97);
-                display: inline;
-                margin-left: 15px;
-              "
-              >&#8377; 1199</del
-            >
-            <h3 style="color: green; display: inline; margin: 10px;">77%</h3>
+            <h1 id="price_val" style="color: black; display: inline">&#8377; --</h1>
+            <del id="orig_price_val" style="text-decoration: line-through; color: rgb(165, 97, 97); display: inline; margin-left: 15px;"></del>
+            <h3 id="discount_val" style="color: green; display: inline; margin: 10px;"></h3>
           </div>
 
           <p id="pd_text">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. In quia
-            iure quaerat maxime, nam obcaecati magni dolore minus! Reiciendis,
-            ullam vel. Quaerat natus repellat sequi! Dolore, minus molestias,
-            ullam deserunt ratione blanditiis neque aut possimus, debitis
-            inventore dolorem? Reprehenderit assumenda exercitationem aperiam
-            nisi ullam! Corrupti eligendi sit saepe! Sint, dignissimos!
+            Loading description...
           </p>
 
           <div id="buying_buttons">
-            <button id="buyNowBtn">Buy Now</button>
-            <button id="addToCartBtn" onclick="addToCart()">Add To Cart</button>
+            <button id="buyNowBtn" onclick="buyNow()">Buy Now</button>
+            <button id="addToCartBtn" onclick="addToCartFromPage()">Add To Cart</button>
           </div>
 
           <h4 style="border-top: 1px solid grey; padding: 5px;">Reviews: </h4>
@@ -102,6 +80,9 @@
       <p>&copy; 2026 Meesho. All rights reserved.</p>
     </footer>
 
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
     <script src="scripts/product_page.js"></script>
   </body>
 </html>
