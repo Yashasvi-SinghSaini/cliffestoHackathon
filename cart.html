@@ -137,16 +137,80 @@
             renderCart();
         }
 
-        function handlePurchase() {
-            const cart = JSON.parse(localStorage.getItem("cart")) || [];
-            if (cart.length === 0) {
-                alert("Your cart is empty!");
-                return;
+        async function handlePurchase() {
+    const userJson = localStorage.getItem("meeshoUser");
+    if (!userJson) {
+        alert("Please log in to complete your purchase!");
+        window.location.href = "login.html";
+        return;
+    }
+
+    const user = JSON.parse(userJson);
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    const address = prompt("Enter your delivery address:", "NIT Uttarakhand Campus, Srinagar Garhwal");
+    if (!address) {
+        alert("Delivery address is required to place order.");
+        return;
+    }
+
+    const purchaseBtn = document.getElementById("purchaseBtn");
+    purchaseBtn.disabled = true;
+    purchaseBtn.textContent = "Processing Order...";
+
+    try {
+        let orderItems = [];
+        let totalAmount = 0;
+
+        for (const item of cart) {
+            const doc = await db.collection("products").doc(item.id).get();
+            if (doc.exists) {
+                const product = doc.data();
+                const price = product.price || 0;
+                const discount = product.discount || 0;
+                const finalPrice = Math.round(price - (price * (discount / 100)));
+
+                orderItems.push({
+                    productId: item.id,
+                    name: product.name,
+                    price: finalPrice,
+                    quantity: item.quantity,
+                    image: (product.images && product.images.length > 0) ? product.images[0] : ''
+                });
+
+                totalAmount += finalPrice * item.quantity;
             }
-            alert("Order placed successfully!");
-            localStorage.removeItem("cart");
-            window.location.href = "meesho.html";
         }
+
+        const orderData = {
+            userPhone: user.phone,
+            items: orderItems,
+            totalAmount: totalAmount,
+            deliveryAddress: address,
+            status: "ORDER_PLACED",
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        await db.collection("orders").add(orderData);
+
+        localStorage.removeItem("cart");
+
+        alert("🎉 Order placed successfully! Thank you for shopping.");
+        window.location.href = "meesho.html";
+
+    } catch (error) {
+        console.error("Error placing order:", error);
+        alert("Failed to place order: " + error.message);
+        purchaseBtn.disabled = false;
+        purchaseBtn.textContent = "Purchase Now";
+    }
+}
+
 
         document.addEventListener("DOMContentLoaded", renderCart);
     </script>
