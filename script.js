@@ -196,25 +196,25 @@ function loadProducts() {
     if (!productGrid) return;
 
     db.collection("products")
-      .onSnapshot((snapshot) => {
-          productGrid.innerHTML = "";
+        .onSnapshot((snapshot) => {
+            productGrid.innerHTML = "";
 
-          if (snapshot.empty) {
-              productGrid.innerHTML = "<p>No products available right now.</p>";
-              return;
-          }
+            if (snapshot.empty) {
+                productGrid.innerHTML = "<p>No products available right now.</p>";
+                return;
+            }
 
-          snapshot.forEach((doc) => {
-              const product = doc.data();
-              const productId = doc.id;
+            snapshot.forEach((doc) => {
+                const product = doc.data();
+                const productId = doc.id;
 
-              const mainImg = (product.images && product.images.length > 0) ? product.images[0] : 'tshirt.jpeg';
-              
-              const finalPrice = product.discount 
-                  ? Math.round(product.price - (product.price * (product.discount / 100))) 
-                  : product.price;
+                const mainImg = (product.images && product.images.length > 0) ? product.images[0] : 'tshirt.jpeg';
 
-              const cardHTML = `
+                const finalPrice = product.discount
+                    ? Math.round(product.price - (product.price * (product.discount / 100)))
+                    : product.price;
+
+                const cardHTML = `
                   <div class="item" data-id="${productId}">
                       <img class="product-img" src="${mainImg}" alt="${product.name}">
                       <div class="product-info">
@@ -231,12 +231,12 @@ function loadProducts() {
                   </div>
               `;
 
-              productGrid.innerHTML += cardHTML;
-          });
-      }, (error) => {
-          console.error("Error loading products:", error);
-          productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products: ${error.message}</p>`;
-      });
+                productGrid.innerHTML += cardHTML;
+            });
+        }, (error) => {
+            console.error("Error loading products:", error);
+            productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products: ${error.message}</p>`;
+        });
 }
 
 // Call directly to ensure trigger
