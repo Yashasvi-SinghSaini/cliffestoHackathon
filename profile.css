@@ -24,15 +24,25 @@ body {
     gap: 25px;
 }
 
+.seller a {
+    color: inherited;
+    text-decoration: none;
+}
+
 .electronics {
     display: flex;
     justify-content: space-evenly;
     align-items: center;
     gap: 20px;
+    font-weight: bold;
 }
 
-.help {
-    font-size: 20 px;
+.help h {
+    font-size: medium;
+}
+
+.help p {
+    font-size: 30 px;
     flood-color: black;
 }
 
@@ -43,8 +53,6 @@ body {
 .big a {
     text-decoration: none;
     color: inherited;
-
-
 }
 
 .big>div {
@@ -52,7 +60,7 @@ body {
     background-color: white;
 }
 
-.big>h {
+.help h {
     font-size: medium;
 }
 
