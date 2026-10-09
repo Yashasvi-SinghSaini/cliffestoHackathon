@@ -241,3 +241,110 @@ function loadProducts() {
 
 // Call directly to ensure trigger
 loadProducts();
+
+
+// DOM Elements
+const productGrid = document.getElementById("productGrid");
+const searchForm = document.getElementById("search");
+const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
+
+// Load products when DOM is ready
+document.addEventListener("DOMContentLoaded", () => {
+    fetchProducts();
+});
+
+// Fetch all products from Firestore
+async function fetchProducts() {
+    try {
+        productGrid.innerHTML = "<p style='grid-column: 1/-1; text-align: center; padding: 30px;'>Loading products...</p>";
+        
+        const snapshot = await db.collection("products").get();
+        
+        allProducts = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+
+        renderProducts(allProducts);
+    } catch (error) {
+        console.error("Error fetching products:", error);
+        productGrid.innerHTML = "<p style='grid-column: 1/-1; text-align: center; color: red;'>Failed to load products.</p>";
+    }
+}
+
+// Render product cards into grid
+function renderProducts(products) {
+    productGrid.innerHTML = "";
+
+    if (products.length === 0) {
+        productGrid.innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
+                <h3>No products found matching your search.</h3>
+                <p style="color: #666; margin-top: 8px;">Try searching for something else like "shirt", "shoe", or "cover".</p>
+            </div>
+        `;
+        return;
+    }
+
+    products.forEach(product => {
+        // Safe access to image array
+        const imageUrl = (product.images && product.images.length > 0) 
+            ? product.images[0] 
+            : "https://via.placeholder.com/200";
+
+        const card = document.createElement("div");
+        card.className = "item";
+
+        card.innerHTML = `
+            <div>
+                <img class="product-img" src="${imageUrl}" alt="${product.name}">
+                <div class="product-info">
+                    <h5 class="product-title">${product.name}</h5>
+                </div>
+                <div class="price-details">
+                    <span class="price">₹${product.price}</span>
+                    ${product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ""}
+                </div>
+            </div>
+            <div class="product-bottom">
+                <span style="font-size: 0.75rem; color: #258f51; background: #eaf6ed; padding: 2px 6px; border-radius: 4px; font-weight: bold;">Free Delivery</span>
+                <button class="addtocart" onclick="addToCart('${product.id}')" title="Add to Cart" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">🛒</button>
+            </div>
+        `;
+
+        productGrid.appendChild(card);
+    });
+}
+
+// Execute search on submit
+searchForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    performSearch();
+});
+
+// Live filter while typing
+searchInput.addEventListener("input", () => {
+    performSearch();
+});
+
+// Search filter logic
+function performSearch() {
+    const query = searchInput.value.trim().toLowerCase();
+
+    if (query === "") {
+        renderProducts(allProducts);
+        return;
+    }
+
+    const filteredProducts = allProducts.filter(product => {
+        const productName = product.name ? product.name.toLowerCase() : "";
+        return productName.includes(query);
+    });
+
+    renderProducts(filteredProducts);
+}
+
+// Add to Cart stub
+function addToCart(productId) {
+    alert("Item added to cart!");
+}
