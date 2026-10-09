@@ -187,3 +187,57 @@ async function handleAddProduct(event) {
         if (submitBtn) submitBtn.disabled = false;
     }
 }
+
+
+// Add this logic at the end of your JavaScript file (e.g., app.js or script tag)
+
+function loadProducts() {
+    const productGrid = document.getElementById("productGrid");
+    if (!productGrid) return;
+
+    db.collection("products")
+        .onSnapshot((snapshot) => {
+            productGrid.innerHTML = "";
+
+            if (snapshot.empty) {
+                productGrid.innerHTML = "<p>No products available right now.</p>";
+                return;
+            }
+
+            snapshot.forEach((doc) => {
+                const product = doc.data();
+                const productId = doc.id;
+
+                const mainImg = (product.images && product.images.length > 0) ? product.images[0] : 'tshirt.jpeg';
+
+                const finalPrice = product.discount
+                    ? Math.round(product.price - (product.price * (product.discount / 100)))
+                    : product.price;
+
+                const cardHTML = `
+                  <div class="item" data-id="${productId}">
+                      <img class="product-img" src="${mainImg}" alt="${product.name}">
+                      <div class="product-info">
+                          <h5 class="product-title">${product.name}</h5>
+                          <div class="price-details">
+                              <span class="price">₹${finalPrice}</span>
+                              ${product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ''}
+                          </div>
+                      </div>
+                      <div class="product-bottom">
+                          <small style="color: #666;">Free Delivery</small>
+                          <img class="addtocart" src="addtocart.png" alt="Add to cart" onclick="addToCart('${productId}')">
+                      </div>
+                  </div>
+              `;
+
+                productGrid.innerHTML += cardHTML;
+            });
+        }, (error) => {
+            console.error("Error loading products:", error);
+            productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products: ${error.message}</p>`;
+        });
+}
+
+// Call directly to ensure trigger
+loadProducts();
