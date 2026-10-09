@@ -1,103 +1,135 @@
-header{
-    margin: 2px;
-    border-style: black 5px;
-    background-color: rgb(92, 101, 175);
-    size: 50vw;
-    align-items: center;
-    overflow: hidden;
-    corner: round 10px;;
-}
-#meesho{
+/* Global Reset */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f5f7;
     display: flex;
-    margin: 10px;
-    padding: 10px;
-    float: left;
-    align-items: start;
-    justify-content: start;
-}
-#profile{
-    display: flex;
-    margin: 10px;
-    padding: 10px;
-    float: right;
-    align-items: end;
-    justify-content: end;
-    border-radius: 50%;
-}
-#location{
-    display: flex;
-    margin: 10px;
-    padding: 10px;
-    float: right;
-    align-items: end;
-    justify-content: end;
-    border-radius: 50%;
-
-}
-#add{
-    display: flex;
-    margin: 20px;
-    padding: 10px;
-    float: right;
-    align-items: center;
-    justify-content: end;
-    color: white;
-}
-#search{
-    display: flex;
-    margin: 10px;
-    padding: 10px;
     justify-content: center;
-}
-.item{
-    width: 25%;
-    margin: 5px;
-    padding-right: 3px;
-    padding: 10px;
-    border: 2px solid black;
-    border-radius: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
     align-items: center;
-    float: align;
-}
-h1{ 
-    padding: 5 px;
-    margin: 10 px;
-    color: white;
-    float:inline-start
-}
-h5{
-    padding: 5 px;
-    margin: 10 px;
-}
-img{
-    size: fit-content;
-    padding: 5 px;
-    margin: 10 px;
-
+    height: 100vh;
 }
 
-footer{
-    background-color: rgb(61, 63, 83);
-    color: white;
-    padding: 20px;
+/* Auth Card Container */
+.signup-container {
+    background-color: #ffffff;
+    padding: 35px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    width: 360px;
+    box-sizing: border-box;
     text-align: center;
 }
-#search input[type="text"] {
-    width: 70%;
-    padding: 5px;
-    border: 1px solid #642696;
-    border-radius: 5px;
+
+#meesho_logo_signup_page {
+    width: 110px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 8px;
 }
-button{
+
+.signup-container h2 {
+    font-size: 18px;
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+/* Form Styles */
+#signup-form {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+#signup-form label {
+    display: block;
+    font-size: 13px;
+    color: #555555;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+#signup-form input[type="tel"],
+#signup-form input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+#signup-form input:focus {
+    border-color: #f43397; /* Meesho Pink Accent */
+}
+
+/* Primary Button */
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: #f43397;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 5px;
+}
+
+.submit-btn:hover {
+    background-color: #d81b80;
+}
+
+/* Switch Section */
+.login-btn {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eaeaea;
+    text-align: center;
+}
+
+.login-btn label {
+    font-size: 13px;
+    color: #666666;
+    display: block;
+    margin-bottom: 10px;
+}
+
+#login-button {
+    width: 100%;
     padding: 10px;
-    margin: 10px;
+    background-color: #ffffff;
+    color: #f43397;
+    border: 1px solid #f43397;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
-.fitems{
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-between;
+
+#login-button:hover {
+    background-color: #fdf2f8;
+}
+
+/* Footer Terms */
+.signup-container p.terms {
+    font-size: 12px;
+    color: #888888;
+    margin-top: 25px;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.signup-container p.terms a {
+    color: #f43397;
+    text-decoration: none;
+}
+
+.signup-container p.terms a:hover {
+    text-decoration: underline;
 }
