@@ -96,12 +96,13 @@ async function handleLogin(event) {
 
             if (userData.password === password) {
                 alert(`Login successful! Welcome to Meesho, ${userData.phone}`);
-                
 
+                
                 currentUser = userData;
                 localStorage.setItem("meeshoUser", JSON.stringify(userData));
 
-                showScreen('home');
+
+                window.location.hred="meesho.html";
             } else {
                 alert("Incorrect Password. Please try again.");
             }
