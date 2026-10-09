@@ -348,3 +348,16 @@ function performSearch() {
 function addToCart(productId) {
     alert("Item added to cart!");
 }
+
+
+function addToCart(productId) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existingItem = cart.find(item => item.id === productId);
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ id: productId, quantity: 1 });
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Product added to cart!");
+}
