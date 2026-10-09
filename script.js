@@ -112,7 +112,7 @@ async function handleLogin(event) {
                 localStorage.setItem("meeshoUser", JSON.stringify(userData));
 
                 // Direct redirect to home page
-                window.location.href = "index.html";
+                window.location.href = "meesho.html";
             } else {
                 alert("Incorrect Password. Please try again.");
             }
