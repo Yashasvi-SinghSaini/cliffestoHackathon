@@ -204,3 +204,53 @@ footer {
     gap: 10px;
     margin-top: 15px;
 }
+
+
+/* BRANDS TICKER STRIP STYLING */
+.brands-ticker-container {
+    width: 100%;
+    overflow: hidden;
+    background-color: #ffffff;
+    padding: 15px 0;
+    margin: 15px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+.brands-track {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    width: max-content;
+    animation: scrollRightToLeft 20s linear infinite;
+}
+
+.brands-track:hover {
+    animation-play-state: paused; /* Pause animation on mouse hover */
+}
+
+/* FIX: Strictly constrain logo heights */
+.brands-track img {
+    height: 40px !important;
+    width: auto !important;
+    max-width: 120px;
+    object-fit: contain;
+    filter: grayscale(10%);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.brands-track img:hover {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+/* MARQUEE ANIMATION KEYFRAMES */
+@keyframes scrollRightToLeft {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
