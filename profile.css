@@ -1,0 +1,61 @@
+body {
+    background-color: gray;
+}
+
+.meesho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+}
+
+.head {
+    display: flex;
+    flex: 1;
+}
+
+.seller {
+    display: flex;
+    font-size: 30px;
+    gap: 25px;
+}
+
+.electronics {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 20px;
+}
+
+.help {
+    font-size: 20 px;
+    flood-color: black;
+}
+
+.big {
+    display: flex;
+}
+
+.big>div {
+    text-decoration-color: none;
+    background-color: white;
+}
+
+.big>h {
+    font-size: medium;
+}
+
+.help,
+.pi {
+    flex: 1;
+}
+
+.pi {
+    justify-content: flex-start;
+    align-items: center;
+}
+
+h6 {
+    font-size: large;
+
+}
