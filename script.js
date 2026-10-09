@@ -1,4 +1,6 @@
-// --- FIREBASE CONFIGURATION (Cliffesto '26 Hackathon) ---
+// ==========================================
+// 1. FIREBASE CONFIGURATION & INITIALIZATION
+// ==========================================
 const firebaseConfig = {
     apiKey: "AIzaSyBg0_eG1sKA_4GrpOvrNW8H98-Jt3F0u78",
     authDomain: "cliffesto26hackathon.firebaseapp.com",
@@ -9,15 +11,19 @@ const firebaseConfig = {
     measurementId: "G-5EN1M11ZCN"
 };
 
-// Initialize Firebase & Firestore
+// Initialize Firebase & Firestore (v8 Compat)
 if (!firebase.apps.length) {
     firebase.initializeApp(firebaseConfig);
 }
 const db = firebase.firestore();
 
+// Global App State
 let currentUser = null;
+let allProducts = [];
 
-// --- SCREEN / PAGE NAVIGATION ---
+// ==========================================
+// 2. NAVIGATION & SCREEN HELPERS
+// ==========================================
 function showScreen(screenId) {
     const screens = document.querySelectorAll(".screen");
     if (screens.length > 0) {
@@ -28,11 +34,13 @@ function showScreen(screenId) {
             return;
         }
     }
-    // redirects to homepage
-    window.location.href = "index.html";
+    // Default fallback redirect
+    window.location.href = "meesho.html";
 }
 
-// --- USER REGISTER ---
+// ==========================================
+// 3. USER AUTHENTICATION (REGISTER & LOGIN)
+// ==========================================
 async function handleRegister(event) {
     event.preventDefault();
 
@@ -78,7 +86,6 @@ async function handleRegister(event) {
     }
 }
 
-// --- LOGIN ---
 async function handleLogin(event) {
     event.preventDefault();
 
@@ -111,7 +118,7 @@ async function handleLogin(event) {
                 currentUser = userData;
                 localStorage.setItem("meeshoUser", JSON.stringify(userData));
 
-                // Direct redirect to home page
+                // Direct redirect to main marketplace page
                 window.location.href = "meesho.html";
             } else {
                 alert("Incorrect Password. Please try again.");
@@ -127,8 +134,9 @@ async function handleLogin(event) {
     }
 }
 
-
-
+// ==========================================
+// 4. PRODUCT MANAGEMENT (ADD PRODUCT)
+// ==========================================
 async function handleAddProduct(event) {
     event.preventDefault();
 
@@ -152,7 +160,7 @@ async function handleAddProduct(event) {
     const price = parseFloat(priceInput.value);
     const discount = parseFloat(discountInput.value);
 
-    // Extract text URLs from inputs
+    // Extract image URLs
     const imageUrls = imgInputs.map(input => input.value.trim());
 
     if (!name || isNaN(price) || isNaN(discount)) {
@@ -188,92 +196,30 @@ async function handleAddProduct(event) {
     }
 }
 
-
-// Add this logic at the end of your JavaScript file (e.g., app.js or script tag)
-
-function loadProducts() {
+// ==========================================
+// 5. REALTIME PRODUCT DISPLAY & RENDERING
+// ==========================================
+function listenToProducts() {
     const productGrid = document.getElementById("productGrid");
-    if (!productGrid) return;
+    if (!productGrid) return; // Exit if not on home page
 
-    db.collection("products")
-        .onSnapshot((snapshot) => {
-            productGrid.innerHTML = "";
-
-            if (snapshot.empty) {
-                productGrid.innerHTML = "<p>No products available right now.</p>";
-                return;
-            }
-
-            snapshot.forEach((doc) => {
-                const product = doc.data();
-                const productId = doc.id;
-
-                const mainImg = (product.images && product.images.length > 0) ? product.images[0] : 'tshirt.jpeg';
-
-                const finalPrice = product.discount
-                    ? Math.round(product.price - (product.price * (product.discount / 100)))
-                    : product.price;
-
-                const cardHTML = `
-            <div class="item" data-id="${productId}">
-                <img class="product-img" src="${mainImg}" alt="${product.name}">
-                    <div class="product-info">
-                        <h5 class="product-title">${product.name}</h5>
-                        <div class="price-details">
-                            <span class="price">₹${finalPrice}</span>
-                            ${product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ''}
-                        </div>
-                    </div>
-                <div class="product-bottom">
-            <small style="color: #666;">Free Delivery</small>
-        <img class="addtocart" src="addtocart.png" alt="Add to cart" onclick="addToCart('${productId}')">
-    </div>
-    </div>
-              `;
-
-                productGrid.innerHTML += cardHTML;
-            });
-        }, (error) => {
-            console.error("Error loading products:", error);
-            productGrid.innerHTML = `<p style="color:red; text-align:center;">Failed to load products: ${error.message}</p>`;
-        });
-}
-
-// Call directly to ensure trigger
-loadProducts();
-
-
-// DOM Elements
-const productGrid = document.getElementById("productGrid");
-const searchForm = document.getElementById("search");
-const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
-
-// Load products when DOM is ready
-document.addEventListener("DOMContentLoaded", () => {
-    fetchProducts();
-});
-
-// Fetch all products from Firestore
-async function fetchProducts() {
-    try {
-        productGrid.innerHTML = "<p style='grid-column: 1/-1; text-align: center; padding: 30px;'>Loading products...</p>";
-        
-        const snapshot = await db.collection("products").get();
-        
+    db.collection("products").onSnapshot((snapshot) => {
         allProducts = snapshot.docs.map(doc => ({
             id: doc.id,
             ...doc.data()
         }));
 
         renderProducts(allProducts);
-    } catch (error) {
-        console.error("Error fetching products:", error);
-        productGrid.innerHTML = "<p style='grid-column: 1/-1; text-align: center; color: red;'>Failed to load products.</p>";
-    }
+    }, (error) => {
+        console.error("Error loading products:", error);
+        productGrid.innerHTML = `<p style="color:red; text-align:center; grid-column: 1/-1;">Failed to load products: ${error.message}</p>`;
+    });
 }
 
-// Render product cards into grid
 function renderProducts(products) {
+    const productGrid = document.getElementById("productGrid");
+    if (!productGrid) return;
+
     productGrid.innerHTML = "";
 
     if (products.length === 0) {
@@ -287,13 +233,27 @@ function renderProducts(products) {
     }
 
     products.forEach(product => {
-        // Safe access to image array
         const imageUrl = (product.images && product.images.length > 0) 
             ? product.images[0] 
             : "https://via.placeholder.com/200";
 
+        const discountPercent = product.discount || 0;
+        const finalPrice = discountPercent > 0
+            ? Math.round(product.price - (product.price * (discountPercent / 100)))
+            : product.price;
+
         const card = document.createElement("div");
         card.className = "item";
+        card.style.cursor = "pointer";
+
+        // REDIRECT TO DYNAMIC PRODUCT DETAILS PAGE ON CARD CLICK
+        card.onclick = (e) => {
+            // Prevent redirect if clicking cart button
+            if (e.target.classList.contains('addtocart') || e.target.closest('.addtocart')) {
+                return;
+            }
+            window.location.href = `product_page.html?id=${product.id}`;
+        };
 
         card.innerHTML = `
             <div>
@@ -302,13 +262,13 @@ function renderProducts(products) {
                     <h5 class="product-title">${product.name}</h5>
                 </div>
                 <div class="price-details">
-                    <span class="price">₹${product.price}</span>
-                    ${product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ""}
+                    <span class="price">₹${finalPrice}</span>
+                    ${discountPercent > 0 ? `<span class="discount">${discountPercent}% OFF</span>` : ""}
                 </div>
             </div>
             <div class="product-bottom">
                 <span style="font-size: 0.75rem; color: #258f51; background: #eaf6ed; padding: 2px 6px; border-radius: 4px; font-weight: bold;">Free Delivery</span>
-                <button class="addtocart" onclick="addToCart('${product.id}')" title="Add to Cart" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">🛒</button>
+                <button class="addtocart" onclick="addToCart(event, '${product.id}')" title="Add to Cart" style="background: none; border: none; font-size: 1.2rem; cursor: pointer;">🛒</button>
             </div>
         `;
 
@@ -316,19 +276,13 @@ function renderProducts(products) {
     });
 }
 
-// Execute search on submit
-searchForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    performSearch();
-});
-
-// Live filter while typing
-searchInput.addEventListener("input", () => {
-    performSearch();
-});
-
-// Search filter logic
+// ==========================================
+// 6. LIVE SEARCH & FILTERING LOGIC
+// ==========================================
 function performSearch() {
+    const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
+    if (!searchInput) return;
+
     const query = searchInput.value.trim().toLowerCase();
 
     if (query === "") {
@@ -344,20 +298,48 @@ function performSearch() {
     renderProducts(filteredProducts);
 }
 
-// Add to Cart stub
-function addToCart(productId) {
-    alert("Item added to cart!");
-}
+// ==========================================
+// 7. CART MANAGEMENT
+// ==========================================
+function addToCart(event, productId) {
+    if (event) {
+        event.stopPropagation(); // Stop card click navigation
+    }
 
-
-function addToCart(productId) {
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
     const existingItem = cart.find(item => item.id === productId);
+
     if (existingItem) {
         existingItem.quantity += 1;
     } else {
         cart.push({ id: productId, quantity: 1 });
     }
+
     localStorage.setItem("cart", JSON.stringify(cart));
     alert("Product added to cart!");
 }
+
+// ==========================================
+// 8. EVENT LISTENERS SETUP ON LOAD
+// ==========================================
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Initialize Realtime Products Loading
+    listenToProducts();
+
+    // 2. Attach Search Form & Input Listeners
+    const searchForm = document.getElementById("search");
+    const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
+
+    if (searchForm) {
+        searchForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            performSearch();
+        });
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            performSearch();
+        });
+    }
+});
