@@ -126,3 +126,78 @@ async function handleLogin(event) {
         alert("Login failed: " + error.message);
     }
 }
+
+
+
+async function handleAddProduct(event) {
+    event.preventDefault();
+
+    // 1. Target form elements
+    const nameInput = document.getElementById("name");
+    const priceInput = document.getElementById("price");
+    const discountInput = document.getElementById("discount");
+
+    const imgInputs = [
+        document.getElementById("img1"),
+        document.getElementById("img2"),
+        document.getElementById("img3"),
+        document.getElementById("img4")
+    ];
+
+    if (!nameInput || !priceInput || !discountInput || imgInputs.some(input => !input)) {
+        console.error("Form input elements not found.");
+        return;
+    }
+
+    // 2. Extract values
+    const name = nameInput.value.trim();
+    const price = parseFloat(priceInput.value);
+    const discount = parseFloat(discountInput.value);
+
+    // Collect file objects from file inputs
+    const imageFiles = imgInputs.map(input => input.files[0]);
+
+    // Validation
+    if (!name || isNaN(price) || isNaN(discount)) {
+        alert("Please provide a valid product name, price, and discount.");
+        return;
+    }
+
+    if (imageFiles.some(file => !file)) {
+        alert("Please select all 4 required product images.");
+        return;
+    }
+
+    const submitBtn = document.getElementById("submitproduct");
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+        // 3. Upload images to Firebase Storage concurrently
+        const storageRef = firebase.storage().ref();
+        const uploadPromises = imageFiles.map(async (file) => {
+            const fileRef = storageRef.child(`products/${Date.now()}_${file.name}`);
+            await fileRef.put(file);
+            return await fileRef.getDownloadURL();
+        });
+
+        const imageUrls = await Promise.all(uploadPromises);
+
+        // 4. Save product document to Firestore
+        await db.collection("products").add({
+            name: name,
+            price: price,
+            discount: discount,
+            images: imageUrls,
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+
+        alert("Product added successfully!");
+        document.getElementById("addItem").reset();
+
+    } catch (error) {
+        console.error("Error adding product:", error);
+        alert("Failed to add product: " + error.message);
+    } finally {
+        if (submitBtn) submitBtn.disabled = false;
+    }
+}
