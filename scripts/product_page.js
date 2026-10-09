@@ -60,7 +60,7 @@ function addReviews() {
     reviewCard.style.cssText =
       "border-bottom: 1px solid #eee; padding: 12px 0; margin-bottom: 8px;";
 
-    // Populate the inner HTML of the review card
+
     reviewCard.innerHTML = `
             <h4 style="margin: 0 0 4px 0; font-size: 16px; color: #333;">${username}</h4>
             <div style="color: #f39c12; margin-bottom: 6px; font-size: 14px;">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</div>
@@ -73,3 +73,4 @@ function addReviews() {
 }
 
 window.addEventListener("DOMContentLoaded", addReviews);
+
