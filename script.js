@@ -209,7 +209,7 @@ function listenToProducts() {
             ...doc.data()
         }));
 
-        renderProducts(allProducts);
+        applyFilterAndSort();
     }, (error) => {
         console.error("Error loading products:", error);
         productGrid.innerHTML = `<p style="color:red; text-align:center; grid-column: 1/-1;">Failed to load products: ${error.message}</p>`;
@@ -277,25 +277,44 @@ function renderProducts(products) {
 }
 
 // ==========================================
-// 6. LIVE SEARCH & FILTERING LOGIC
+// 6. LIVE SEARCH & DROPDOWN SORTING LOGIC
 // ==========================================
-function performSearch() {
+function applyFilterAndSort() {
     const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
-    if (!searchInput) return;
+    const sortSelect = document.getElementById("sortSelect");
 
-    const query = searchInput.value.trim().toLowerCase();
+    let result = [...allProducts];
 
-    if (query === "") {
-        renderProducts(allProducts);
-        return;
+    // 1. Filter by Search Input Query
+    if (searchInput) {
+        const query = searchInput.value.trim().toLowerCase();
+        if (query !== "") {
+            result = result.filter(product => {
+                const productName = product.name ? product.name.toLowerCase() : "";
+                return productName.includes(query);
+            });
+        }
     }
 
-    const filteredProducts = allProducts.filter(product => {
-        const productName = product.name ? product.name.toLowerCase() : "";
-        return productName.includes(query);
-    });
+    // 2. Apply Dropdown Sort Criteria
+    if (sortSelect) {
+        const sortValue = sortSelect.value;
 
-    renderProducts(filteredProducts);
+        if (sortValue === "price") {
+            // Sort by discounted final price (Low to High)
+            result.sort((a, b) => {
+                const priceA = a.discount ? Math.round(a.price - (a.price * (a.discount / 100))) : (a.price || 0);
+                const priceB = b.discount ? Math.round(b.price - (b.price * (b.discount / 100))) : (b.price || 0);
+                return priceA - priceB;
+            });
+        } else if (sortValue === "discount") {
+            // Sort by discount percentage (High to Low)
+            result.sort((a, b) => (b.discount || 0) - (a.discount || 0));
+        }
+    }
+
+    // 3. Render Final List
+    renderProducts(result);
 }
 
 // ==========================================
@@ -323,23 +342,30 @@ function addToCart(event, productId) {
 // 8. EVENT LISTENERS SETUP ON LOAD
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Initialize Realtime Products Loading
+    // 1. Initialize Realtime Products Listening
     listenToProducts();
 
-    // 2. Attach Search Form & Input Listeners
+    // 2. Attach Search & Sort Event Listeners
     const searchForm = document.getElementById("search");
     const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
+    const sortSelect = document.getElementById("sortSelect");
 
     if (searchForm) {
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            performSearch();
+            applyFilterAndSort();
         });
     }
 
     if (searchInput) {
         searchInput.addEventListener("input", () => {
-            performSearch();
+            applyFilterAndSort();
+        });
+    }
+
+    if (sortSelect) {
+        sortSelect.addEventListener("change", () => {
+            applyFilterAndSort();
         });
     }
 });
