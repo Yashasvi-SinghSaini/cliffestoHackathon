@@ -132,7 +132,6 @@ async function handleLogin(event) {
 async function handleAddProduct(event) {
     event.preventDefault();
 
-    // 1. Target form elements
     const nameInput = document.getElementById("name");
     const priceInput = document.getElementById("price");
     const discountInput = document.getElementById("discount");
@@ -149,22 +148,20 @@ async function handleAddProduct(event) {
         return;
     }
 
-    // 2. Extract values
     const name = nameInput.value.trim();
     const price = parseFloat(priceInput.value);
     const discount = parseFloat(discountInput.value);
 
-    // Collect file objects from file inputs
-    const imageFiles = imgInputs.map(input => input.files[0]);
+    // Extract text URLs from inputs
+    const imageUrls = imgInputs.map(input => input.value.trim());
 
-    // Validation
     if (!name || isNaN(price) || isNaN(discount)) {
         alert("Please provide a valid product name, price, and discount.");
         return;
     }
 
-    if (imageFiles.some(file => !file)) {
-        alert("Please select all 4 required product images.");
+    if (imageUrls.some(url => !url)) {
+        alert("Please fill in all 4 image URLs.");
         return;
     }
 
@@ -172,17 +169,6 @@ async function handleAddProduct(event) {
     if (submitBtn) submitBtn.disabled = true;
 
     try {
-        // 3. Upload images to Firebase Storage concurrently
-        const storageRef = firebase.storage().ref();
-        const uploadPromises = imageFiles.map(async (file) => {
-            const fileRef = storageRef.child(`products/${Date.now()}_${file.name}`);
-            await fileRef.put(file);
-            return await fileRef.getDownloadURL();
-        });
-
-        const imageUrls = await Promise.all(uploadPromises);
-
-        // 4. Save product document to Firestore
         await db.collection("products").add({
             name: name,
             price: price,
