@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meesho</title>
+    <link rel="stylesheet" href="styles/product_page.css" />
+    <link rel="stylesheet" href="style.css">
+  </head>
+
+  <body>
+    <header>
+      <div class="header-left">
+        <img id="meesho" src="download.png" alt="Meesho Logo" />
+        <h1>MEESHO</h1>
+      </div>
+
+      <form id="search">
+        <input type="text" placeholder="Search for products, brands and more" />
+        <button type="submit">Search</button>
+      </form>
+
+      <div class="header-right">
+        <img id="location" src="download (1).png" alt="Location" />
+        <h2 id="add">NIT Uttarakhand</h2>
+        <img class="icon-btn" src="profile.jpeg" alt="Profile" />
+        <img class="icon-btn" src="cart.png" alt="Cart" />
+      </div>
+    </header>
+
+    <!-- product details section -->
+    <div id="pd">
+      <!-- image gallery -->
+      <div id="imgGallery">
+        <div id="thumbnails">
+          <img
+            src="Images/CFMS.jpeg"
+            alt="CFMS.jpeg"
+            onclick="changeImg(this)"
+          />
+          <img src="Images/1.jpeg" alt="1.jpeg" onclick="changeImg(this)" />
+          <img src="Images/2.jpeg" alt="2.jpeg" onclick="changeImg(this)" />
+          <img src="Images/3.jpeg" alt="3.jpeg" onclick="changeImg(this)" />
+        </div>
+
+        <div id="mainImg_div">
+          <img src="Images/CFMS.jpeg" alt="CFMS.jpeg" id="mainImg" />
+        </div>
+      </div>
+
+      <!-- product details -->
+      <div id="pd_description">
+        <h2 id="pd_title">
+          Men's Premium Checked Casual Shirt | Full Sleeve | Stylish Checks
+        </h2>
+
+        <h1 id="pd_price">Rs. 399</h1>
+
+        <p id="pd_text">
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. In quia iure
+          quaerat maxime, nam obcaecati magni dolore minus! Reiciendis, ullam
+          vel. Quaerat natus repellat sequi! Dolore, minus molestias, ullam
+          deserunt ratione blanditiis neque aut possimus, debitis inventore
+          dolorem? Reprehenderit assumenda exercitationem aperiam nisi ullam!
+          Corrupti eligendi sit saepe! Sint, dignissimos!
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <!-- rating and reviews section -->
+      <div id="rs"></div>
+    </div>
+
+    <footer>
+      <h3>About Us</h3>
+      <h3>Contact Us</h3>
+      <p>Email: support@meesho.com</p>
+      <address>
+        Meesho Technologies Pvt. Ltd. 123, Meesho Street, City, State
+      </address>
+      <p>&copy; 2026 Meesho. All rights reserved.</p>
+    </footer>
+  </body>
+  <script src="scripts/product_page.js"></script>
+</html>
