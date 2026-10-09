@@ -28,11 +28,11 @@ function showScreen(screenId) {
             return;
         }
     }
-    // Fallback: Redirect to main dashboard
+    // redirects to homepage
     window.location.href = "index.html";
 }
 
-// --- USER REGISTRATION ---
+// --- USER REGISTER ---
 async function handleRegister(event) {
     event.preventDefault();
 
@@ -62,7 +62,7 @@ async function handleRegister(event) {
             return;
         }
 
-        // Save user document into Firestore
+        // Save user document in Firestore
         await userRef.set({
             phone: phone,
             password: password,
@@ -78,7 +78,7 @@ async function handleRegister(event) {
     }
 }
 
-// --- USER LOGIN ---
+// --- LOGIN ---
 async function handleLogin(event) {
     event.preventDefault();
 
@@ -215,20 +215,20 @@ function loadProducts() {
                     : product.price;
 
                 const cardHTML = `
-                  <div class="item" data-id="${productId}">
-                      <img class="product-img" src="${mainImg}" alt="${product.name}">
-                      <div class="product-info">
-                          <h5 class="product-title">${product.name}</h5>
-                          <div class="price-details">
-                              <span class="price">₹${finalPrice}</span>
-                              ${product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ''}
-                          </div>
-                      </div>
-                      <div class="product-bottom">
-                          <small style="color: #666;">Free Delivery</small>
-                          <img class="addtocart" src="addtocart.png" alt="Add to cart" onclick="addToCart('${productId}')">
-                      </div>
-                  </div>
+            <div class="item" data-id="${productId}">
+                <img class="product-img" src="${mainImg}" alt="${product.name}">
+                    <div class="product-info">
+                        <h5 class="product-title">${product.name}</h5>
+                        <div class="price-details">
+                            <span class="price">₹${finalPrice}</span>
+                            ${product.discount ? `<span class="discount">${product.discount}% OFF</span>` : ''}
+                        </div>
+                    </div>
+                <div class="product-bottom">
+            <small style="color: #666;">Free Delivery</small>
+        <img class="addtocart" src="addtocart.png" alt="Add to cart" onclick="addToCart('${productId}')">
+    </div>
+    </div>
               `;
 
                 productGrid.innerHTML += cardHTML;
@@ -241,3 +241,6 @@ function loadProducts() {
 
 // Call directly to ensure trigger
 loadProducts();
+
+let search=document.querySelector("#search");
+search
