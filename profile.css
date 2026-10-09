@@ -1,5 +1,7 @@
 body {
     background-color: gray;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 .meesho {
@@ -7,11 +9,13 @@ body {
     justify-content: space-between;
     align-items: center;
     background-color: white;
+    padding: 10px 20px;
 }
 
 .head {
     display: flex;
-    flex: 1;
+    align-items: center;
+    gap: 20px
 }
 
 .seller {
