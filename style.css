@@ -5,7 +5,7 @@ header{
     size: 50vw;
     align-items: center;
     overflow: hidden;
-    corner: round 10px;;
+    border-radius:10px;;
 }
 #meesho{
     display: flex;
@@ -50,14 +50,15 @@ header{
     justify-content: center;
 }
 .item{
-    width: 25%;
-    margin: 5px;
+    width: 20%;
+    margin: 15px;
     padding-right: 3px;
     padding: 10px;
     border: 2px solid black;
     border-radius: 10px;
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
     float: align;
@@ -95,9 +96,9 @@ button{
     padding: 10px;
     margin: 10px;
 }
-.fitems{
+.container{
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
-    justify-content: space-between;
-}
+    float: align;
+    }
