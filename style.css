@@ -91,6 +91,7 @@ header {
     background: white;
     margin: 15px;
     border-radius: 10px;
+    justify-content: center;
 }
 
 .bar {
@@ -193,7 +194,14 @@ footer {
     background-color: rgb(61, 63, 83);
     color: white;
     padding: 30px;
-    text-align: center;
+    text-align: start;
     margin-top: 40px;
     line-height: 1.6;
+}
+.feedback-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+    float
 }
