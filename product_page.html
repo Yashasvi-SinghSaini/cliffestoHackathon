@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meesho</title>
+    <link rel="stylesheet" href="styles/product_page.css" />
+  </head>
+
+  <body>
+    <!-- product details section -->
+    <div id="pd">
+      <!-- image gallery -->
+      <div id="imgGallery">
+        <div id="thumbnails">
+          <img
+            src="Images/CFMS.jpeg"
+            alt="CFMS.jpeg"
+            onclick="changeImg(this)"
+          />
+          <img src="Images/1.jpeg" alt="1.jpeg" onclick="changeImg(this)" />
+          <img src="Images/2.jpeg" alt="2.jpeg" onclick="changeImg(this)" />
+          <img src="Images/3.jpeg" alt="3.jpeg" onclick="changeImg(this)" />
+        </div>
+
+        <div id="mainImg_div">
+          <img src="Images/CFMS.jpeg" alt="CFMS.jpeg" id="mainImg" />
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- rating and reviews section -->
+      <div id="rs"></div>
+    </div>
+  </body>
+  <script src="scripts/product_page.js"></script>
+</html>
