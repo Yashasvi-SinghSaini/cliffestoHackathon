@@ -34,7 +34,6 @@ function showScreen(screenId) {
             return;
         }
     }
-    // Default fallback redirect
     window.location.href = "meesho.html";
 }
 
@@ -47,10 +46,7 @@ async function handleRegister(event) {
     const phoneInput = document.getElementById("phone");
     const passInput = document.getElementById("pass");
 
-    if (!phoneInput || !passInput) {
-        console.error("Form input elements not found.");
-        return;
-    }
+    if (!phoneInput || !passInput) return;
 
     const phone = phoneInput.value.trim();
     const password = passInput.value;
@@ -70,7 +66,6 @@ async function handleRegister(event) {
             return;
         }
 
-        // Save user document in Firestore
         await userRef.set({
             phone: phone,
             password: password,
@@ -92,10 +87,7 @@ async function handleLogin(event) {
     const phoneInput = document.getElementById("phone");
     const passInput = document.getElementById("pass");
 
-    if (!phoneInput || !passInput) {
-        console.error("Form input elements not found.");
-        return;
-    }
+    if (!phoneInput || !passInput) return;
 
     const phone = phoneInput.value.trim();
     const password = passInput.value;
@@ -114,11 +106,8 @@ async function handleLogin(event) {
 
             if (userData.password === password) {
                 alert(`Login successful! Welcome back, ${userData.phone}`);
-
                 currentUser = userData;
                 localStorage.setItem("meeshoUser", JSON.stringify(userData));
-
-                // Direct redirect to main marketplace page
                 window.location.href = "meesho.html";
             } else {
                 alert("Incorrect Password. Please try again.");
@@ -151,25 +140,15 @@ async function handleAddProduct(event) {
         document.getElementById("img4")
     ];
 
-    if (!nameInput || !priceInput || !discountInput || imgInputs.some(input => !input)) {
-        console.error("Form input elements not found.");
-        return;
-    }
+    if (!nameInput || !priceInput || !discountInput || imgInputs.some(input => !input)) return;
 
     const name = nameInput.value.trim();
     const price = parseFloat(priceInput.value);
     const discount = parseFloat(discountInput.value);
-
-    // Extract image URLs
     const imageUrls = imgInputs.map(input => input.value.trim());
 
-    if (!name || isNaN(price) || isNaN(discount)) {
-        alert("Please provide a valid product name, price, and discount.");
-        return;
-    }
-
-    if (imageUrls.some(url => !url)) {
-        alert("Please fill in all 4 image URLs.");
+    if (!name || isNaN(price) || isNaN(discount) || imageUrls.some(url => !url)) {
+        alert("Please fill in all fields with valid details.");
         return;
     }
 
@@ -201,7 +180,7 @@ async function handleAddProduct(event) {
 // ==========================================
 function listenToProducts() {
     const productGrid = document.getElementById("productGrid");
-    if (!productGrid) return; // Exit if not on home page
+    if (!productGrid) return;
 
     db.collection("products").onSnapshot((snapshot) => {
         allProducts = snapshot.docs.map(doc => ({
@@ -209,7 +188,7 @@ function listenToProducts() {
             ...doc.data()
         }));
 
-        renderProducts(allProducts);
+        applyFilterAndSort();
     }, (error) => {
         console.error("Error loading products:", error);
         productGrid.innerHTML = `<p style="color:red; text-align:center; grid-column: 1/-1;">Failed to load products: ${error.message}</p>`;
@@ -226,7 +205,6 @@ function renderProducts(products) {
         productGrid.innerHTML = `
             <div style="grid-column: 1/-1; text-align: center; padding: 40px;">
                 <h3>No products found matching your search.</h3>
-                <p style="color: #666; margin-top: 8px;">Try searching for something else like "shirt", "shoe", or "cover".</p>
             </div>
         `;
         return;
@@ -237,18 +215,17 @@ function renderProducts(products) {
             ? product.images[0] 
             : "https://via.placeholder.com/200";
 
-        const discountPercent = product.discount || 0;
+        const discountPercent = Number(product.discount) || 0;
+        const originalPrice = Number(product.price) || 0;
         const finalPrice = discountPercent > 0
-            ? Math.round(product.price - (product.price * (discountPercent / 100)))
-            : product.price;
+            ? Math.round(originalPrice - (originalPrice * (discountPercent / 100)))
+            : originalPrice;
 
         const card = document.createElement("div");
         card.className = "item";
         card.style.cursor = "pointer";
 
-        // REDIRECT TO DYNAMIC PRODUCT DETAILS PAGE ON CARD CLICK
         card.onclick = (e) => {
-            // Prevent redirect if clicking cart button
             if (e.target.classList.contains('addtocart') || e.target.closest('.addtocart')) {
                 return;
             }
@@ -277,34 +254,56 @@ function renderProducts(products) {
 }
 
 // ==========================================
-// 6. LIVE SEARCH & FILTERING LOGIC
+// 6. FLEXIBLE SEARCH & DROPDOWN SORTING LOGIC
 // ==========================================
-function performSearch() {
+function applyFilterAndSort() {
     const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
-    if (!searchInput) return;
+    const sortSelect = document.getElementById("sortSelect") || document.querySelector("select");
 
-    const query = searchInput.value.trim().toLowerCase();
+    let result = [...allProducts];
 
-    if (query === "") {
-        renderProducts(allProducts);
-        return;
+    // 1. Search Query Filter
+    if (searchInput) {
+        const query = searchInput.value.trim().toLowerCase();
+        if (query !== "") {
+            result = result.filter(product => {
+                const productName = product.name ? String(product.name).toLowerCase() : "";
+                return productName.includes(query);
+            });
+        }
     }
 
-    const filteredProducts = allProducts.filter(product => {
-        const productName = product.name ? product.name.toLowerCase() : "";
-        return productName.includes(query);
-    });
+    // 2. Dropdown Sort Filter
+    if (sortSelect) {
+        const sortValue = sortSelect.value.toLowerCase().trim();
 
-    renderProducts(filteredProducts);
+        if (sortValue.includes("price")) {
+            // Low to High Final Price
+            result.sort((a, b) => {
+                const pA = Number(a.price) || 0;
+                const dA = Number(a.discount) || 0;
+                const finalA = dA > 0 ? Math.round(pA - (pA * (dA / 100))) : pA;
+
+                const pB = Number(b.price) || 0;
+                const dB = Number(b.discount) || 0;
+                const finalB = dB > 0 ? Math.round(pB - (pB * (dB / 100))) : pB;
+
+                return finalA - finalB;
+            });
+        } else if (sortValue.includes("discount")) {
+            // High to Low Discount
+            result.sort((a, b) => (Number(b.discount) || 0) - (Number(a.discount) || 0));
+        }
+    }
+
+    renderProducts(result);
 }
 
 // ==========================================
 // 7. CART MANAGEMENT
 // ==========================================
 function addToCart(event, productId) {
-    if (event) {
-        event.stopPropagation(); // Stop card click navigation
-    }
+    if (event) event.stopPropagation();
 
     let cart = JSON.parse(localStorage.getItem("cart")) || [];
     const existingItem = cart.find(item => item.id === productId);
@@ -323,23 +322,24 @@ function addToCart(event, productId) {
 // 8. EVENT LISTENERS SETUP ON LOAD
 // ==========================================
 document.addEventListener("DOMContentLoaded", () => {
-    // 1. Initialize Realtime Products Loading
     listenToProducts();
 
-    // 2. Attach Search Form & Input Listeners
     const searchForm = document.getElementById("search");
     const searchInput = document.getElementById("searchInput") || document.querySelector('#search input[type="text"]');
+    const sortSelect = document.getElementById("sortSelect") || document.querySelector("select");
 
     if (searchForm) {
         searchForm.addEventListener("submit", (e) => {
             e.preventDefault();
-            performSearch();
+            applyFilterAndSort();
         });
     }
 
     if (searchInput) {
-        searchInput.addEventListener("input", () => {
-            performSearch();
-        });
+        searchInput.addEventListener("input", applyFilterAndSort);
+    }
+
+    if (sortSelect) {
+        sortSelect.addEventListener("change", applyFilterAndSort);
     }
 });
