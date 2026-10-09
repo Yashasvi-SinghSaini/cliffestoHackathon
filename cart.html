@@ -196,12 +196,12 @@
             createdAt: firebase.firestore.FieldValue.serverTimestamp()
         };
 
-        await db.collection("orders").add(orderData);
+        const docRef = await db.collection("orders").add(orderData);
 
+        localStorage.setItem("lastOrderTotal", totalAmount);
         localStorage.removeItem("cart");
 
-        alert("🎉 Order placed successfully! Thank you for shopping.");
-        window.location.href = "meesho.html";
+        window.location.href = `success.html?orderId=${docRef.id}`;
 
     } catch (error) {
         console.error("Error placing order:", error);
