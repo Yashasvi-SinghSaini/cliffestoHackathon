@@ -1,21 +1,103 @@
 header{
+    margin: 2px;
     border-style: black 5px;
     background-color: rgb(92, 101, 175);
     size: 50vw;
     align-items: center;
     overflow: hidden;
-    
     corner: round 10px;;
 }
 #meesho{
+    display: flex;
+    margin: 10px;
+    padding: 10px;
+    float: left;
     align-items: start;
     justify-content: start;
 }
-#location{
-    align-items: end;
+#profile{
+    display: flex;
+    margin: 10px;
+    padding: 10px;
     float: right;
+    align-items: end;
     justify-content: end;
+    border-radius: 50%;
+}
+#location{
+    display: flex;
+    margin: 10px;
+    padding: 10px;
+    float: right;
+    align-items: end;
+    justify-content: end;
+    border-radius: 50%;
+
+}
+#add{
+    display: flex;
+    margin: 20px;
+    padding: 10px;
+    float: right;
+    align-items: center;
+    justify-content: end;
+    color: white;
 }
 #search{
-    
+    display: flex;
+    margin: 10px;
+    padding: 10px;
+    justify-content: center;
+}
+.item{
+    width: 25%;
+    margin: 5px;
+    padding-right: 3px;
+    padding: 10px;
+    border: 2px solid black;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    float: align;
+}
+h1{ 
+    padding: 5 px;
+    margin: 10 px;
+    color: white;
+    float:inline-start
+}
+h5{
+    padding: 5 px;
+    margin: 10 px;
+}
+img{
+    size: fit-content;
+    padding: 5 px;
+    margin: 10 px;
+
+}
+
+footer{
+    background-color: rgb(61, 63, 83);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+#search input[type="text"] {
+    width: 70%;
+    padding: 5px;
+    border: 1px solid #642696;
+    border-radius: 5px;
+}
+button{
+    padding: 10px;
+    margin: 10px;
+}
+.fitems{
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
 }
