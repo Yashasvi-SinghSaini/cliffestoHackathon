@@ -47,7 +47,7 @@ function addReviews() {
   reviewContainer.innerHTML = "";
 
   // Generate a random number between 10 and 50
-  const totalReviews = getRandomInt(1, 10);
+  const totalReviews = getRandomInt(10, 30);
 
   for (let i = 0; i < totalReviews; i++) {
     const username = getRandomItem(sampleUsernames);

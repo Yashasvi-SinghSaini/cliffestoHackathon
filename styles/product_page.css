@@ -58,10 +58,38 @@
   border: 2px solid rgb(178, 178, 178);
   border-radius: 15px;
   padding: 10px;
-  height: 500px;
+  margin-right: 10px;
 }
 
 #pd_title {
-  color: grey;
+  color: rgb(51, 51, 51);
   font-family: Arial, Helvetica, sans-serif;
+  border-bottom: 1px solid grey;
+  padding: 5px;
+}
+ 
+#buying_buttons button{
+  border: 0px;
+  padding: 10px;
+  width: 300px;
+  margin: 15px;
+  border-radius: 20px;
+  font-size: medium;
+  background-color: rgb(169, 81, 81);
+  color: white;
+}
+
+#pd_text{
+  border-bottom: 1px solid rgb(50, 49, 49);
+  border-top: 1px solid rgb(50, 49, 49);
+  padding: 5px;
+}
+
+#pd_price{
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+#rl{
+  border-top: 1px solid grey;
 }
